@@ -181,6 +181,55 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
+    id: "lablens",
+    accent: "cyan",
+    topology: "pipeline",
+    category: "Health records · Build at Damco",
+    title: "LabLens",
+    tagline: "Every result, read against its own report.",
+    description:
+      "Tracks years of blood reports without quietly rewriting the past. Each value is judged by the reference range printed on its own report, checked against its source line, and held for human review when the test or unit is ambiguous. A language model reads the tables; deterministic code decides what gets saved.",
+    stack: ["Python", "FastAPI", "React", "pdfplumber", "SQLite", "OpenRouter"],
+    githubUrl: "https://github.com/MohdShoeb13/lab-lens",
+    liveUrl: "https://lablens-beta.vercel.app",
+    liveNote:
+      "Public demo with synthetic sample reports and no AI key. Uploads and resets may not stick between visits, so please don't upload real reports.",
+    agentsCount: "5 invariants · 105 tests",
+    flow: {
+      entry: "Lab report PDF",
+      transport: "Local text extraction · personal details removed",
+      router: "Grounded table parsing · per-report range check",
+      label: "Fixed sequence · unclear results stop for a person",
+      nodes: [
+        { index: "01", title: "Extract text", detail: "Scanned pages fail closed" },
+        { index: "02", title: "Remove PII", detail: "Before any model call" },
+        { index: "03", title: "Parse tables", detail: "Each value tied to its line" },
+        { index: "04", title: "Map and convert", detail: "Test registry · explicit units" },
+        { index: "05", title: "Human review", detail: "Ambiguous tests and units" },
+        { index: "06", title: "Merge history", detail: "Full reports beat trend restatements" },
+      ],
+      foundation: "SQLite history · grounded Q&A that refuses to diagnose",
+    },
+    notes: {
+      heading: "Architecture notes for LabLens",
+      points: [
+        {
+          title: "Ranges belong to a report.",
+          desc: "Labs revise reference ranges over the years. Judging a 2024 Potassium of 5.2 against the 2026 range would turn a normal result into a false high, so each value keeps the range printed beside it.",
+        },
+        {
+          title: "History is never overwritten.",
+          desc: "Newer reports restate a few past values in a trends column. An import merges by source, so a partial restatement cannot delete tests that only the full earlier report measured.",
+        },
+        {
+          title: "Measured, then hardened.",
+          desc: "105 tests and a 12-case golden eval run with zero API keys in mock mode. The first AI-built version was treated as untrusted and went through a 4-pass adversarial review, recorded in the repo.",
+        },
+      ],
+      readmeUrl: "https://github.com/MohdShoeb13/lab-lens#readme",
+    },
+  },
+  {
     id: "fin-expert",
     accent: "mint",
     topology: "router",
@@ -565,6 +614,7 @@ export const storyBeats: { left: string; right: string }[] = [
 
 /** Screenshots of the live projects, by project id. */
 export const projectShots: Record<string, string> = {
+  lablens: "/assets/previews/lablens.jpg",
   "fin-expert": "/assets/previews/fin-expert.jpg",
   "email-assistant": "/assets/previews/email-assistant.jpg",
   "content-blitz": "/assets/previews/content-blitz.jpg",
