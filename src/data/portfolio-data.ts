@@ -24,7 +24,7 @@ export interface FactItem {
 }
 
 export const quickFacts: FactItem[] = [
-  { label: "Now", value: "Senior Software Engineer at EPAM Systems, building agentic tooling with Claude Code and MCP." },
+  { label: "Now", value: "Senior Software Engineer at EPAM Systems, hardening a client's multi-service migration flow and building agentic tooling with Claude Code and MCP." },
   { label: "Before", value: "Publicis Sapient for Wellington Management, and Capgemini for Mitsubishi UFJ Financial Group." },
   { label: "Based in", value: "New Delhi, India. M.Tech in Software Systems from BITS Pilani." },
 ];
@@ -438,6 +438,7 @@ export const experienceData: ExperienceRole[] = [
     location: "Gurugram, remote",
     title: "Senior Software Engineer, Java and Agentic AI",
     highlights: [
+      "Now hardening a legacy migration flow that spans 3 to 4 services for a new client. Every request must carry a company ID that matches the caller, where before only record IDs were checked, and new validation steps guard each hop. An unsecured temporary-storage service that could edit and delete S3 files with no checks is being locked down.",
       "Built an agentic Java 8 to Java 21 migration system with Claude Code and MCP servers. Agents run dependency analysis, refactoring, build updates and regression validation.",
       "Led the move from legacy session tokens to OAuth 2.0 and JWT across 8+ services. It removed session-fixation vulnerabilities and cut authentication support incidents by 35%.",
       "Built the Nginx (njs) gateway that validates JWTs, and cut over with zero downtime.",
@@ -648,6 +649,13 @@ export const backSystems: BackSystem[] = [
     stack: ["Nginx njs", "OAuth 2.0", "JWT"],
   },
   {
+    name: "tenant-guard",
+    title: "Every call proves its company",
+    detail: "Hardening a 3 to 4 service migration flow: company-ID checks on every request, new validation steps, and a temporary-storage service with open S3 access locked down.",
+    where: "EPAM Systems",
+    stack: ["Tenant isolation", "Validation", "AWS S3"],
+  },
+  {
     name: "java-migration",
     title: "Java 8 to 21, run by agents",
     detail: "Agents handle dependency analysis, refactoring, build updates and regression validation.",
@@ -703,7 +711,7 @@ export const workKinds: WorkKind[] = [
     title: "Security and delivery",
     detail: "Sign-in that holds, pipelines that are quick, and security checks that run on every change.",
     stack: ["OAuth 2.0", "JWT", "GitHub Actions", "Snyk"],
-    built: ["Nginx JWT gateway", "12+ CI/CD pipelines", "40+ CVEs resolved"],
+    built: ["Migration flow hardening", "Nginx JWT gateway", "12+ CI/CD pipelines", "40+ CVEs resolved"],
   },
   {
     title: "Front ends",
